@@ -1,9 +1,11 @@
 /* Global styles 
 ------------------------------------*/
-/* html {
-    box-sizing: border-box;
+html {
+    /* box-sizing: border-box; */
+    /*background-color: cyan; */
+    background-color: linear-gradient(rgb(0, 255, 242), rgb(0, 255, 149), rgb(255, 21, 0));
 }
-*, *:before, *:after {
+/* *, *:before, *:after {
     box-sizing: inherit;
 } */
 
@@ -33,7 +35,7 @@ h3 {
 
 .content-wrap {
     max-width: 950px;
-    padding: 50px;
+    padding: 50px 0px;
     margin: 0 auto;
     overflow: hidden;
 }
@@ -76,7 +78,9 @@ footer a:hover {
 
 /* Section
 ------------------------------------*/
+.location {
 
+}
 
 /* Section
 ------------------------------------*/
