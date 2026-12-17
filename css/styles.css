@@ -1,0 +1,83 @@
+/* Global styles 
+------------------------------------*/
+/* html {
+    box-sizing: border-box;
+}
+*, *:before, *:after {
+    box-sizing: inherit;
+} */
+
+body {
+    /* color: 
+    font-family: 
+    font-weight: 400; */
+    font-style: normal;
+    font-size: large;
+    margin: 0;
+}
+
+h2 {
+    /* font-family: 
+    font-weight: */
+    line-height: 1em;
+    margin-top: 0;
+    margin: 0;
+}
+
+h3 {
+    /* font-family: 
+    font-weight: */
+    font-style: normal;
+    line-height: 0;
+}
+
+.content-wrap {
+    max-width: 950px;
+    padding: 50px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+
+/* Header & Footer 
+------------------------------------*/
+header {
+    /* background: */
+}
+
+h1 {
+    text-align: center;
+    /* font-family: 
+    font-size: */
+    margin: 0;
+}
+
+footer {
+    text-align: center;
+    /* background: linear-gradient(rgb(255, 255, 255, 0.8), rgba(74, 11, 146, 0.5)), url("../images/La_at_night.jpg"); */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed; /* scrolling affect */
+}
+
+footer a {
+    /* color: */
+}
+
+footer a:hover {
+    /* color: */
+}
+
+#contact a {
+    padding: 10px; 
+    display: inline-block;
+}
+
+
+/* Section
+------------------------------------*/
+
+
+/* Section
+------------------------------------*/
+
