@@ -11,39 +11,6 @@ const fourthLoc = { north: 34.2405, south: 34.2393, east: -118.5245, west: -118.
 const fifthLoc = { north: 34.2386, south: 34.2379, east: -118.5276, west: -118.5287 }; // Live Oak Hall E3
 
 
-// location function
-function revealNextLocationQ() {
-  questionNumber++; // 
-
-  if (questionNumber === 1) { // exactly 1
-    checkAnswer(clicked, firstLoc, "#first");
-    $("#second").show();
-    questionNumber = 2;
-  } else if (questionNumber == 2) { // number 2
-    checkAnswer(clicked, secondLoc, "#second");
-    $("#third").show();
-    questionNumber = 3;
-  }
- 
-
-}
-
-
-
-
-
-
-
-
-
-// function correct { if() {$().text("Wow, you got it right!")? -- turn green} else {$().text("Sorry, that wasn't quite right.")?} -- trun red }
-
-// function score { after 5, how many they got right}
-
-
-
-
-
 // map functions
 function initMap() {
     const CSUNLib = {lat: 34.23953705948857, lng: -118.52934283045168}; // centering map on csun library because I choose buildings near it - if you try to use the whole map, it's too big gor it all to fit in, unless you're zoomed out a lot
@@ -75,8 +42,61 @@ function initMap() {
 
 map.addListener("dblclick", function(event) {
   
+
+  if(questionNumber > 5) return; // if greater than 5, stop because end
+
+
+  if (questionNumber === 1) { // exactly 1
+    checkAnswer(clicked, firstLoc, "#first");
+    $("#second").show();
+    questionNumber = 2;
+  } else if (questionNumber == 2) { // number 2
+    checkAnswer(clicked, secondLoc, "#second");
+    $("#third").show();
+    questionNumber = 3;
+  } else if (questionNumber == 3) { // number 2
+    checkAnswer(clicked, thirdLoc, "#third");
+    $("#fourth").show();
+    questionNumber = 4;
+  } 
+  else if (questionNumber == 2) { // number 2
+    checkAnswer(clicked, secondLoc, "#second");
+    $("#third").show();
+    questionNumber = 3;
+  }
+  else if (questionNumber == 2) { // number 2
+    checkAnswer(clicked, secondLoc, "#second");
+    $("#third").show();
+    questionNumber = 3;
+  }
+ 
 });
 
+
+// location function
+function revealNextLocationQ() {
+  questionNumber++; // 
+
+  if (questionNumber === 1) { // exactly 1
+    checkAnswer(clicked, firstLoc, "#first");
+    $("#second").show();
+    questionNumber = 2;
+  } else if (questionNumber == 2) { // number 2
+    checkAnswer(clicked, secondLoc, "#second");
+    $("#third").show();
+    questionNumber = 3;
+  }
+ 
+
+}
+
+
+
+
+
+// function correct { if() {$().text("Wow, you got it right!")? -- turn green} else {$().text("Sorry, that wasn't quite right.")?} -- trun red }
+
+// function score { after 5, how many they got right}
 
 
 // Check if answer is correct or not
