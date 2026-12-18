@@ -46,7 +46,7 @@ map.addListener("dblclick", function(event) {
   if(questionNumber > 5) return; // if greater than 5, stop because end
 
 
-  if (questionNumber === 1) { // exactly 1
+  if (questionNumber === 1) { // exactly 1?? actually maybe 1 shouldn't be here??
     checkAnswer(clicked, firstLoc, "#first");
     $("#second").show();
     questionNumber = 2;
@@ -54,17 +54,17 @@ map.addListener("dblclick", function(event) {
     checkAnswer(clicked, secondLoc, "#second");
     $("#third").show();
     questionNumber = 3;
-  } else if (questionNumber == 3) { // number 2
+  } else if (questionNumber == 3) { // number 3
     checkAnswer(clicked, thirdLoc, "#third");
     $("#fourth").show();
     questionNumber = 4;
   } 
-  else if (questionNumber == 2) { // number 2
-    checkAnswer(clicked, secondLoc, "#second");
-    $("#third").show();
-    questionNumber = 3;
+  else if (questionNumber == 4) { // number 4
+    checkAnswer(clicked, fourthLoc, "#fifth");
+    $("#fifth").show();
+    questionNumber = 5;
   }
-  else if (questionNumber == 2) { // number 2
+  else if (questionNumber == 2) { // number 5
     checkAnswer(clicked, secondLoc, "#second");
     $("#third").show();
     questionNumber = 3;
@@ -100,7 +100,9 @@ function revealNextLocationQ() {
 
 
 // Check if answer is correct or not
+/*function checkAnswer() {
 
+}*/
 
 
 // special:
