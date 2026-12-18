@@ -2,7 +2,6 @@
 ------------------------------------*/
 html {
     /* box-sizing: border-box; */
-    /*background-color: cyan; */
     background: linear-gradient(rgb(0, 255, 242), rgb(0, 255, 149), rgb(255, 21, 0));
 }
 /* *, *:before, *:after {
@@ -10,11 +9,9 @@ html {
 } */
 
 body {
-    /*
-    font-family: 
-    font-weight: 400; */
-    font-style: normal;
-    font-size: large;
+    font-family: "Times New Roman", Arial, serif; /*sans-serif*/
+    font-weight: 400;
+    font-size: 1rem;
     margin: 0;
 }
 
@@ -35,11 +32,19 @@ h3 {
 
 .content-wrap {
     max-width: 950px;
-    padding: 50px 0px;
+    padding: 50px;
     margin: 0 auto;
     overflow: hidden;
 }
 
+.location {
+    padding: 50px 0px;
+    margin: 0 auto;
+}
+
+/*.map {
+    float: left;
+} need clear: both; on h1-3 or location?*/
 
 /* Header & Footer 
 ------------------------------------*/
