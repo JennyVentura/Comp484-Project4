@@ -1,29 +1,9 @@
-/*function revealNextLocationQ() {
+// variables
+let map; // map var to hold map
+let questionNumber = 1; // what question you're on
+let score = 0; // your score
 
-  if (currentIndex < locations.length) {
-    currentIndex++;
-    const nextLocation = locations[currentIndex];
-    $(nextLocation.selector).find("h3").text(nextLocation.name);
-    $(nextLocation.selector).show(); // Decided to use show instead of toggle, using it with display: none in css
-  }
-  else {
-    $("#results").text("You got " + score + " out of 5!")
-  }
-  $("#second").show(??) {}
-
-  $("#third") {}
-
-  $("#fourth") {}
-
-  $("#fifth") {}
-
-}
-*/
-
-
-
-
-// locations
+// locations boxes for clicking
 const firstLoc = { north: 34.2392, south: 34.2383, east: -118.5326, west: -118.5337 }; // Police Services B3 -- coordimates so that when user is clicking on map to see if correct, have to click within these bounds to be right
 const secondLoc = { north: 34.2405, south: 34.2395, east: -118.5286, west: -118.5300 }; // University Library D4
 const thirdLoc = { north: 34.2392, south: 34.2385, east: -118.5303, west: -118.5313 }; // Jerome Richfield Hall C3
@@ -31,11 +11,30 @@ const fourthLoc = { north: 34.2405, south: 34.2393, east: -118.5245, west: -118.
 const fifthLoc = { north: 34.2386, south: 34.2379, east: -118.5276, west: -118.5287 }; // Live Oak Hall E3
 
 
+// location function
+function revealNextLocationQ() {
+  questionNumber++; // 
+
+  if (questionNumber === 1) { // exactly 1
+    checkAnswer(clicked, firstLoc, "#first");
+    $("#second").show();
+    questionNumber = 2;
+  } else if (questionNumber == 2) { // number 2
+    checkAnswer(clicked, secondLoc, "#second");
+    $("#third").show();
+    questionNumber = 3;
+  }
+ 
+
+}
 
 
-//??.onclick = reveal;
 
-// $(".location") {}
+
+
+
+
+
 
 // function correct { if() {$().text("Wow, you got it right!")? -- turn green} else {$().text("Sorry, that wasn't quite right.")?} -- trun red }
 
@@ -48,7 +47,7 @@ const fifthLoc = { north: 34.2386, south: 34.2379, east: -118.5276, west: -118.5
 // map functions
 function initMap() {
     const CSUNLib = {lat: 34.23953705948857, lng: -118.52934283045168}; // centering map on csun library because I choose buildings near it - if you try to use the whole map, it's too big gor it all to fit in, unless you're zoomed out a lot
-    var map = new google.maps.Map($("#map")[0], { // [0] added to stop api from having a fit that I'm using Jquery - [0] unwraps first item inside JQuery object of map
+    map = new google.maps.Map($("#map")[0], { // [0] added to stop api from having a fit that I'm using Jquery - [0] unwraps first item inside JQuery object of map
       zoom: 17, // zoom 0 is the world, the higher the number the more zoomed in you are
       center: CSUNLib, // using the center I created
       zoomControl: false, // user can't zoom in or out
@@ -75,8 +74,13 @@ function initMap() {
 }
 
 map.addListener("dblclick", function(event) {
-
+  
 });
+
+
+
+// Check if answer is correct or not
+
 
 
 // special:
