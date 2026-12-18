@@ -85,9 +85,9 @@ footer {
   margin-left: 3%;
 }
 
-/* #first, #second, #third, #fourth, #fifth {
-    
-}*/
+#second, #third, #fourth, #fifth {
+    display: none;
+}
 
 
 /* Map

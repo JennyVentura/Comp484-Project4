@@ -1,25 +1,38 @@
-//$(function() {
+/*function revealNextLocationQ() {
 
-//})
+  if (currentIndex < locations.length) {
+    currentIndex++;
+    const nextLocation = locations[currentIndex];
+    $(nextLocation.selector).find("h3").text(nextLocation.name);
+    $(nextLocation.selector).show(); // Decided to use show instead of toggle, using it with display: none in css
+  }
+  else {
+    $("#results").text("You got " + score + " out of 5!")
+  }
+  $("#second").show(??) {}
 
-//function revealLocationQ(e) {
-    //e.preventDefaukt();
-    //$("#first").toggle(??) {}
+  $("#third") {}
 
-    // $("#second") {}
+  $("#fourth") {}
 
-    // $("#third") {}
+  $("#fifth") {}
 
-    // $("#fourth") {}
-
-    // $("#fifth") {}
-//}
+}
+*/
 
 
 
 
+// locations
+const firstLoc = { north: 34.2392, south: 34.2383, east: -118.5326, west: -118.5337 }; // Police Services B3 -- coordimates so that when user is clicking on map to see if correct, have to click within these bounds to be right
+const secondLoc = { north: 34.2405, south: 34.2395, east: -118.5286, west: -118.5300 }; // University Library D4
+const thirdLoc = { north: 34.2392, south: 34.2385, east: -118.5303, west: -118.5313 }; // Jerome Richfield Hall C3
+const fourthLoc = { north: 34.2405, south: 34.2393, east: -118.5245, west: -118.5257 }; // Student Recreation Center (SRC) G4
+const fifthLoc = { north: 34.2386, south: 34.2379, east: -118.5276, west: -118.5287 }; // Live Oak Hall E3
 
-// locations functions
+
+
+
 //??.onclick = reveal;
 
 // $(".location") {}
@@ -60,6 +73,10 @@ function initMap() {
       ]
     })
 }
+
+map.addListener("dblclick", function(event) {
+
+});
 
 
 // special:
