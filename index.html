@@ -7,7 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- viewing width becomes size of the device screen: desktop and mobile view -->
   
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/script.js" defer></script>
   </head>
 
 	<body>
@@ -25,7 +24,7 @@
 			</section>
 
 	    <section class="location">
-	      <div id="first">
+	      <div id="first" class="content-wrap">
 					<h3>Police Services B3</h3>
 					<p>Where do you think it is?</p>
 
@@ -33,14 +32,14 @@
 	    </section>
 
 	    <section class="location">
-	      <div id="second">
+	      <div id="second" class="content-wrap">
 					<h3></h3>
 					<p>How about this one?</p>
 	      </div>
 	    </section>
 
 	    <section class="location">
-	      <div id="third">
+	      <div id="third" class="content-wrap">
 					<h3></h3>
 					<p>
 						And this?!
@@ -49,7 +48,7 @@
 	    </section>
 
 		<section class="location">
-	      <div id="fourth">
+	      <div id="fourth" class="content-wrap">
 					<h3></h3>
 					<p>
 						And here!
@@ -58,7 +57,7 @@
 	    </section>
 
 		<section class="location">
-	      <div id="fifth">
+	      <div id="fifth" class="content-wrap">
 					<h3></h3>
 					<p>
 						Final challenge!
@@ -80,8 +79,12 @@
             integrity="sha256-gvQgAFzTH6trSrAWoH1iPo9Xc96QxSZ3feW6kem+O00="
             crossorigin="anonymous"></script>
 
+
+			<!-- Moved Script for js down here so it so initMap is ready before the Api calls it -->
+		<script src="js/script.js"></script>
+
 		<!-- Google Maps Api-->
-	<script async defer src=""></script>
+	<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB0EIMhRBsZWsdULubBQuAADlZmz4zdDEc&callback=initMap&libraries=geometry"></script> <!-- maps.googleapis.com/maps/api/js = google api type is map and it's the Maps JavaScript Api, key is your key for the api to work, callback is the js function the Api will run, and uses geometry library so that when user clicks on a location during game it checks if the click was inside the square (our whatever shape of a building they were supposed to click on) -->
 
 	</body>
 </html>
