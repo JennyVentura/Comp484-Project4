@@ -1,9 +1,9 @@
-$(function() {
+//$(function() {
 
-})
+//})
 
-function s() {
+//function s() {
     //$("").?();
 
-}
+//}
 

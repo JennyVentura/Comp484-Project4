@@ -3,14 +3,14 @@
 html {
     /* box-sizing: border-box; */
     /*background-color: cyan; */
-    background-color: linear-gradient(rgb(0, 255, 242), rgb(0, 255, 149), rgb(255, 21, 0));
+    background: linear-gradient(rgb(0, 255, 242), rgb(0, 255, 149), rgb(255, 21, 0));
 }
 /* *, *:before, *:after {
     box-sizing: inherit;
 } */
 
 body {
-    /* color: 
+    /*
     font-family: 
     font-weight: 400; */
     font-style: normal;
@@ -43,9 +43,9 @@ h3 {
 
 /* Header & Footer 
 ------------------------------------*/
-header {
-    /* background: */
-}
+/* header {
+    
+}*/
 
 h1 {
     text-align: center;
@@ -62,13 +62,13 @@ footer {
     background-attachment: fixed; /* scrolling affect */
 }
 
-footer a {
-    /* color: */
-}
+/*footer a {
+     color: 
+}*/
 
-footer a:hover {
-    /* color: */
-}
+/*footer a:hover {
+     color: 
+}*/
 
 #contact a {
     padding: 10px; 
@@ -78,9 +78,9 @@ footer a:hover {
 
 /* Section
 ------------------------------------*/
-.location {
+/*.location {
 
-}
+}*/
 
 /* Section
 ------------------------------------*/
