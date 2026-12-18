@@ -15,6 +15,11 @@
     // $("#fifth") {}
 //}
 
+
+
+
+
+// locations functions
 //??.onclick = reveal;
 
 // $(".location") {}
@@ -26,10 +31,35 @@
 
 
 
+
+// map functions
+// funtion initMap() {
+    // let p = {lat: ??, lng: ??};
+    // let map = new google.maps.Map(
+        // $("#map"), {zoom: 10, center: csun}
+        //}
+    //)
+//}
+
+
+
+// special:
+
+// animation
 // animation affect to the map when certain conditions occur.
 
+// timer
 // timer to keep track of how fast the user completed the game correctly
 
+
+
+
 // high score
+// high score
+
+
+
+
+
 
 //JavaScript objects,click events on an element, and how to change properties in elements
