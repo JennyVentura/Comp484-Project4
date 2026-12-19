@@ -99,3 +99,11 @@ footer {
   margin: 0 auto;
 	margin-right: 5%;
 } /* need clear: both; on h1-3 or location?*/
+
+
+/* Results 
+------------------------------------*/
+.results {
+  font-size: 3em;
+  text-align: center;
+}
