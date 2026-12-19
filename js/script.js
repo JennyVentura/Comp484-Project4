@@ -13,94 +13,75 @@ const fifthLoc = { north: 34.2386, south: 34.2379, east: -118.5276, west: -118.5
 
 // map functions
 function initMap() {
-    const CSUNLib = {lat: 34.23953705948857, lng: -118.52934283045168}; // centering map on csun library because I choose buildings near it - if you try to use the whole map, it's too big gor it all to fit in, unless you're zoomed out a lot
-    map = new google.maps.Map($("#map")[0], { // [0] added to stop api from having a fit that I'm using Jquery - [0] unwraps first item inside JQuery object of map
-      zoom: 17, // zoom 0 is the world, the higher the number the more zoomed in you are
-      center: CSUNLib, // using the center I created
-      zoomControl: false, // user can't zoom in or out
-      gestureHandling: "none", // user can't move map around using gestures
-      disableDoubleClickZoom: true, // double click to zoom disabled
-      disableDefaultUI: true, // all user interface items gone = buttons, etc
-      styles: [ // we don't want them knowing where they are on the map, or it defeats the purpose of the game, so I got rid of the building / street names and markers
-        {
-          featureType: "poi",
-          elementType: "labels",
-          stylers: [{visibility: "off"}] // turn off visibility for building and structure names -- really this only got rid of the marker icons, i.e. p for parking, fork and knife for eatiing places, etc
-        },
-        {
-          elementType: "labels.text",
-          stylers: [{ visibility: "off" }] // turns off stubborn building names that stayed even with the above off, this basically just deletes all text
-        },
-        {
-          featureType: "transit",
-          elementType: "labels",
-          stylers: [{visibility: "off"}] // turn off visibility for transit routes / markers
-        }
-      ]
-    })
-}
+  const CSUNLib = {lat: 34.23953705948857, lng: -118.52934283045168}; // centering map on csun library because I choose buildings near it - if you try to use the whole map, it's too big gor it all to fit in, unless you're zoomed out a lot
+  map = new google.maps.Map($("#map")[0], { // [0] added to stop api from having a fit that I'm using Jquery - [0] unwraps first item inside JQuery object of map
+    zoom: 17, // zoom 0 is the world, the higher the number the more zoomed in you are
+    center: CSUNLib, // using the center I created
+    zoomControl: false, // user can't zoom in or out
+    gestureHandling: "none", // user can't move map around using gestures
+    disableDoubleClickZoom: true, // double click to zoom disabled
+    disableDefaultUI: true, // all user interface items gone = buttons, etc
+    styles: [ // we don't want them knowing where they are on the map, or it defeats the purpose of the game, so I got rid of the building / street names and markers
+      {
+        featureType: "poi",
+        elementType: "labels",
+        stylers: [{visibility: "off"}] // turn off visibility for building and structure names -- really this only got rid of the marker icons, i.e. p for parking, fork and knife for eatiing places, etc
+      },
+      {
+        elementType: "labels.text",
+        stylers: [{ visibility: "off" }] // turns off stubborn building names that stayed even with the above off, this basically just deletes all text
+      },
+      {
+        featureType: "transit",
+        elementType: "labels",
+        stylers: [{visibility: "off"}] // turn off visibility for transit routes / markers
+      }
+    ]
+  });
 
-map.addListener("dblclick", function(event) {
+  map.addListener("dblclick", function(event) { // event listener for double clicks, calls checkAnswer to see if correct or not
   
+    if(questionNumber > 5) return; // if greater than 5, stop because end
 
-  if(questionNumber > 5) return; // if greater than 5, stop because end
+    const clickedOn = event.latLng; // event.latLng from GMaps JS Api and used when sees a click / double click
 
+    if (questionNumber === 1) { // exactly 1
+      checkAnswer(clickedOn, firstLoc, "#first"); // call to checkAnswer to see if correct or not
+    } else if (questionNumber === 2) { // number 2
+      checkAnswer(clickedOn, secondLoc, "#second"); // if number is 2, check on answer after the double click event, if not === 2, then move to check next q
+    } else if (questionNumber === 3) { // number 3
+      checkAnswer(clickedOn, thirdLoc, "#third");
+    } else if (questionNumber === 4) { // number 4
+      checkAnswer(clickedOn, fourthLoc, "#fourth");
+    } else if (questionNumber === 5) { // number 5
+      checkAnswer(clickedOn, fifthLoc, "#fifth");
+    }
 
-  if (questionNumber === 1) { // exactly 1?? actually maybe 1 shouldn't be here??
-    checkAnswer(clicked, firstLoc, "#first");
-    $("#second").show();
-    questionNumber = 2;
-  } else if (questionNumber == 2) { // number 2
-    checkAnswer(clicked, secondLoc, "#second");
-    $("#third").show();
-    questionNumber = 3;
-  } else if (questionNumber == 3) { // number 3
-    checkAnswer(clicked, thirdLoc, "#third");
-    $("#fourth").show();
-    questionNumber = 4;
-  } 
-  else if (questionNumber == 4) { // number 4
-    checkAnswer(clicked, fourthLoc, "#fifth");
-    $("#fifth").show();
-    questionNumber = 5;
-  }
-  else if (questionNumber == 2) { // number 5
-    checkAnswer(clicked, secondLoc, "#second");
-    $("#third").show();
-    questionNumber = 3;
-  }
- 
-});
+    revealNextLocationQ(); // call to reveal next question
+  });
+}
 
 
 // location function
 function revealNextLocationQ() {
-  questionNumber++; // 
+  questionNumber++; // when call to this function is made, the number count goes up by 1
 
-  if (questionNumber === 1) { // exactly 1
-    checkAnswer(clicked, firstLoc, "#first");
+  if (questionNumber === 2) { // exactly 2, can't be 1 again like before because when called, this makes questionNumber go up by one, and it started at 1
     $("#second").show();
-    questionNumber = 2;
-  } else if (questionNumber == 2) { // number 2
-    checkAnswer(clicked, secondLoc, "#second");
+  } else if (questionNumber == 3) { // number 3
     $("#third").show();
-    questionNumber = 3;
+  } else if (questionNumber == 4) { // number 4
+    $("#fourth").show();
+  } else if (questionNumber == 5) { // number 5
+    $("#fifth").show();
+  } else {
+    $("#results").text("You got " + score + " out of 5.")
   }
- 
-
 }
 
 
-
-
-
-// function correct { if() {$().text("Wow, you got it right!")? -- turn green} else {$().text("Sorry, that wasn't quite right.")?} -- trun red }
-
-// function score { after 5, how many they got right}
-
-
 // Check if answer is correct or not
-/*function checkAnswer() {
+/*function checkAnswer() {clickedOn, 
 
 }*/
 
@@ -118,6 +99,10 @@ function revealNextLocationQ() {
 
 // high score
 // high score
+
+
+
+// function correct { if() {$().text("Wow, you got it right!")? -- turn green} else {$().text("Sorry, that wasn't quite right.")?} -- trun red }
 
 
 
