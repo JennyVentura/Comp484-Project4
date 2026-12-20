@@ -1,31 +1,23 @@
 /* Global styles 
 ------------------------------------*/
 html {
-  /* box-sizing: border-box; */
   background: linear-gradient(rgb(0, 255, 242), rgb(0, 255, 149), rgb(255, 21, 0));
 }
-/* *, *:before, *:after {
-  box-sizing: inherit;
-} */
 
 body {
-  font-family: "Times New Roman", Arial, serif; /*sans-serif*/
+  font-family: "Times New Roman", Arial, serif;
   font-weight: 400;
   font-size: 1rem;
   margin: 0;
 }
 
 h2 {
-  /* font-family: 
-  font-weight: */
   line-height: 1em;
   margin-top: 0;
   margin: 0;
 }
 
 h3 {
-  /* font-family: 
-  font-weight: */
   line-height: 0;
 }
 
@@ -39,32 +31,22 @@ h3 {
 
 /* Header & Footer 
 ------------------------------------*/
-/* header {
-    
-}*/
-
 h1 {
   text-align: center;
-  /* font-family: 
-  font-size: */
   margin: 0;
 }
 
 footer {
   text-align: center;
-  /* background: linear-gradient(rgb(255, 255, 255, 0.8), rgba(74, 11, 146, 0.5)), url("../images/La_at_night.jpg"); */
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed; /* scrolling affect */
 }
 
-/*footer a {
-  color: 
-}*/
+footer a {
+  color:rgb(81, 15, 224);
+}
 
-/*footer a:hover {
-  color: 
-}*/
+footer a:hover {
+  color:rgb(19, 232, 136); 
+}
 
 #contact a {
   padding: 10px; 
@@ -74,12 +56,12 @@ footer {
 
 /* Locations
 ------------------------------------*/
-.location {
+.location { /* 50 in padding compensates for hidden locations until the show up. Without this geen gradient jumps back to blue where red should be */
   padding: 50px 0px;
   margin: 0 auto;
 }
 
-.location #third, #fourth, #fifth{
+.location #third, .location #fourth, .location #fifth { /* Without this, third - fifth locations are not in the same line as one and two */
 	max-width: 35%;
   padding: 10px 0;
   margin-left: 3%;
@@ -98,7 +80,7 @@ footer {
   height: 550px;
   margin: 0 auto;
 	margin-right: 5%;
-} /* need clear: both; on h1-3 or location?*/
+}
 
 
 /* Results 

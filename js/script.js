@@ -74,7 +74,7 @@ function revealNextLocationQ() {
     $("#fourth").show();
   } else if (questionNumber == 5) { // number 5
     $("#fifth").show();
-  } else {
+  } else { // finshed locations 1 - 5, so reveal score out of 5
     $(".results").text("You got " + score + " out of 5.")
   }
 }
@@ -97,15 +97,15 @@ function checkAnswer(clickedOn, bounds, sectionSelector) { // takes in user's do
     strokeWeight: 2, // thickness of border
     fillColor: color, // the color within the box
     fillOpacity: 0.4, // tranceparency of inside shading
-    map: map, // map doing this on
-    bounds: bounds // boundaries
+    map: map, // map we're doing the above on
+    bounds: bounds // boundaries of the buildings for users to click inside of, which are getting these edits
   });
 
   if(correct) { // if correct
     score++; // score goes up because it's correct (so this answer gets added to your score)
-    $(sectionSelector + " .results").text("Wow, you got it right!").css("color", "green"); // let them know correct and change color of text to green
+    $(sectionSelector + " .answer").text("Wow, you got it right!").css("color", "green"); // let them know correct and change color of text to green
   } else { // not correct
-    $(sectionSelector + " .results").text("Sorry, that wasn't quite right.").css("color", "red"); // let them know incorrect and color turns red
+    $(sectionSelector + " .answer").text("Sorry, that wasn't quite right.").css("color", "red"); // let them know incorrect and color turns red
   }
 }
 
