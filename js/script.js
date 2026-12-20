@@ -81,7 +81,7 @@ function revealNextLocationQ() {
 
 
 // Check if answer is correct or not
-function checkAnswer(clickedOn, bounds, sectionSelector) { // takes in user's double click, the bounds of the locations, and the locationQ we're on and checks if the user clicked onto the correct place within bounds
+function checkAnswer(clickedOn, bounds, sectionSelector) { // takes in user's double click, the bounds of the locations, and the location question we're on and checks if the user clicked onto the correct place within bounds
   const targetArea = new google.maps.LatLngBounds( // makes a GMaps boundary you can use .contains() on to see if the user click inside of that boundary and is correct or not
     {lat: bounds.south, lng: bounds.west}, // bottom-left of rectangle around building for user to clcik into
     {lat: bounds.north, lng: bounds.east} // top-right of rectangle around building for user to click into

@@ -37,6 +37,7 @@ h1 {
 }
 
 footer {
+  clear: both; /* without this it will jump up and destroy the gradient as well */
   text-align: center;
 }
 
@@ -56,12 +57,7 @@ footer a:hover {
 
 /* Locations
 ------------------------------------*/
-.location { /* 50 in padding compensates for hidden locations until the show up. Without this geen gradient jumps back to blue where red should be */
-  padding: 50px 0px;
-  margin: 0 auto;
-}
-
-.location #third, .location #fourth, .location #fifth { /* Without this, third - fifth locations are not in the same line as one and two */
+.location #first, .location #second, .location #third, .location #fourth, .location #fifth { /* Without this, third - fifth locations are not in the same line as one and two, and it is much more spaced out where questions appear below map and you have to scroll down */
 	max-width: 35%;
   padding: 10px 0;
   margin-left: 3%;
