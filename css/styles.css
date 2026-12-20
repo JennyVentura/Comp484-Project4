@@ -1,7 +1,7 @@
 /* Global styles 
 ------------------------------------*/
 html {
-  background: linear-gradient(rgb(0, 255, 242), rgb(0, 255, 149), rgb(255, 21, 0));
+  background: linear-gradient(rgb(0, 255, 242), rgb(0, 255, 149), rgb(255, 21, 0)); /* background gradient */
 }
 
 body {
@@ -37,7 +37,7 @@ h1 {
 }
 
 footer {
-  clear: both; /* without this it will jump up and destroy the gradient as well */
+  clear: both; /* without this it will jump up and destroy the gradient */
   text-align: center;
 }
 
@@ -57,7 +57,7 @@ footer a:hover {
 
 /* Locations
 ------------------------------------*/
-.location #first, .location #second, .location #third, .location #fourth, .location #fifth { /* Without this, third - fifth locations are not in the same line as one and two, and it is much more spaced out where questions appear below map and you have to scroll down */
+.location #first, .location #second, .location #third, .location #fourth, .location #fifth { /* Without this, third - fifth locations are not in the same line down as one and two, and it is much more spaced out where questions appear below map and you have to scroll down */
 	max-width: 35%;
   padding: 10px 0;
   margin-left: 3%;
@@ -71,13 +71,12 @@ footer a:hover {
 /* Map
 ------------------------------------*/
 #map {
-  float: right;
-  width: 65%;
-  height: 550px;
+  float: right; /* so it's on the right side of the screen */
+  width: 65%; /* CSUN is too large to have as a whole, so I made the width to where you can only see what's needed / locations in the game*/
+  height: 550px; /* same reason as above, and I didn't want the map too large on the website */
   margin: 0 auto;
-	margin-right: 5%;
+	margin-right: 5%; /* so it's not touching the right end of the screen, but is instead ends just before it */
 }
-
 
 /* Results 
 ------------------------------------*/
